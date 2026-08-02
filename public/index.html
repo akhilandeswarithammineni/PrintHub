@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrintHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(-45deg,#2563eb,#7c3aed,#06b6d4,#3b82f6);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+
+}
+
+
+@keyframes bg{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+
+.container{
+
+    text-align:center;
+    color:white;
+}
+
+
+.icon{
+
+    font-size:90px;
+    margin-bottom:20px;
+
+}
+
+
+h1{
+
+    font-size:60px;
+    letter-spacing:2px;
+
+}
+
+
+.tagline{
+
+    font-size:22px;
+    margin-top:15px;
+    opacity:.9;
+
+}
+
+
+.card{
+
+    margin-top:40px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+
+    padding:35px;
+    border-radius:25px;
+
+    width:450px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+
+.card h2{
+
+    font-size:28px;
+    margin-bottom:15px;
+
+}
+
+
+.card p{
+
+    font-size:17px;
+    line-height:1.5;
+
+}
+
+
+button{
+
+    margin-top:30px;
+
+    padding:18px 60px;
+
+    border:none;
+    border-radius:50px;
+
+    background:white;
+    color:#2563eb;
+
+    font-size:20px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    transform:scale(1.08);
+
+    background:#e0f2fe;
+
+}
+
+
+.features{
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:25px;
+
+}
+
+
+.features span{
+
+    background:rgba(255,255,255,.2);
+
+    padding:10px 15px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="icon">
+🖨️
+</div>
+
+
+<h1>PrintHub</h1>
+
+
+<div class="tagline">
+Smart Self-Service Printing ATM
+</div>
+
+
+
+<div class="card">
+
+<h2>Welcome!</h2>
+
+<p>
+Print your documents quickly and easily.
+Upload your file, choose your settings,
+make payment and collect your print.
+</p>
+
+
+<button onclick="window.location.href='xerox.html'">
+    Start Printing
+</button>
+
+
+<div class="features">
+
+<span>📄 Easy Upload</span>
+
+<span>⚡ Fast Print</span>
+
+<span>💳 Digital Payment</span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+</html>

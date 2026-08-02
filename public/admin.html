@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrintHub Admin Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    padding:30px;
+}
+
+.header{
+    background:#2563eb;
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+.header button{
+    width:150px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#2563eb;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.card h2{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.card h1{
+    color:#10b981;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:hover{
+    background:#f7fbff;
+}
+
+.status{
+    background:#f59e0b;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>🖨️ PrintHub Admin Dashboard</h1>
+
+<button onclick="loadOrders()">
+Refresh
+</button>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>Total Orders</h2>
+<h1 id="totalOrders">0</h1>
+</div>
+
+<div class="card">
+<h2>Total Revenue</h2>
+<h1 id="totalRevenue">₹0</h1>
+</div>
+
+<div class="card">
+<h2>Printing</h2>
+<h1 id="pendingOrders">0</h1>
+</div>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Order ID</th>
+<th>File</th>
+<th>Print Type</th>
+<th>Pages</th>
+<th>Copies</th>
+<th>Amount</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="ordersTable">
+
+</tbody>
+
+</table>
+<script>
+
+async function loadOrders(){
+
+    try{
+
+        const response = await fetch("/orders");
+
+        const orders = await response.json();
+
+        const table = document.getElementById("ordersTable");
+
+        table.innerHTML = "";
+
+        let totalRevenue = 0;
+        let pendingOrders = 0;
+
+        orders.forEach(function(order){
+
+            totalRevenue += Number(order.amount);
+
+            if(order.status === "Printing"){
+                pendingOrders++;
+            }
+
+            table.innerHTML += `
+            <tr>
+
+                <td>${order.orderId}</td>
+
+                <td>${order.fileName}</td>
+
+                <td>${order.printType}</td>
+
+                <td>${order.pages}</td>
+
+                <td>${order.copies}</td>
+
+                <td>₹${order.amount}</td>
+
+                <td>
+
+                    <span class="status">
+
+                    ${order.status}
+
+                    </span>
+
+                </td>
+
+            </tr>
+            `;
+
+        });
+
+        document.getElementById("totalOrders").innerHTML = orders.length;
+
+        document.getElementById("totalRevenue").innerHTML = "₹" + totalRevenue;
+
+        document.getElementById("pendingOrders").innerHTML = pendingOrders;
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        alert("Unable to load orders.");
+
+    }
+
+}
+
+window.onload = loadOrders;
+
+setInterval(loadOrders,5000);
+
+</script>
+
+</body>
+</html>
