@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>PrintHub Xerox</title>
 
 <style>
@@ -79,11 +82,6 @@ font-size:18px;
 cursor:pointer;
 }
 
-.uploadBtn{
-background:#2563eb;
-color:white;
-}
-
 .payBtn{
 background:#10b981;
 color:white;
@@ -95,47 +93,85 @@ cursor:not-allowed;
 }
 
 </style>
+
 </head>
+
 
 <body>
 
+
 <div class="container">
 
+
 <div class="logo">
+
 <h1>🖨️ PrintHub</h1>
+
 <p>Upload your document using your mobile</p>
+
 </div>
 
+
+
 <div class="card">
+
 
 <h2 style="text-align:center;color:#2563eb;">
 📱 Scan QR to Upload
 </h2>
 
+
+
 <div style="text-align:center;margin:20px 0;">
 
+
 <img src="upload-qr.png" width="220">
+
 
 <p style="margin-top:15px;">
 Scan this QR using your phone
 </p>
 
+
 </div>
+
+
 
 <hr>
 
+
+
 <h3 id="fileName" style="text-align:center;margin:20px 0;color:green;">
+
 Waiting for document...
+
 </h3>
+
+
 
 <h3>Print Type</h3>
 
+
 <select id="type" onchange="calculate()">
-<option value="2">Black & White - ₹2/page</option>
-<option value="5">Color Print - ₹5/page</option>
+
+<option value="2">
+Black & White - ₹2/page
+</option>
+
+
+<option value="5">
+Color Print - ₹5/page
+</option>
+
+
 </select>
 
-<h3 style="margin-top:15px;">Pages</h3>
+
+
+<h3 style="margin-top:15px;">
+Pages
+</h3>
+
 
 <input
 type="number"
@@ -144,7 +180,12 @@ value="1"
 min="1"
 oninput="calculate()">
 
-<h3 style="margin-top:15px;">Copies</h3>
+
+
+<h3 style="margin-top:15px;">
+Copies
+</h3>
+
 
 <input
 type="number"
@@ -153,13 +194,23 @@ value="1"
 min="1"
 oninput="calculate()">
 
+
+
 <div class="price">
+
 
 <p>Total Amount</p>
 
-<h1>₹<span id="amount">2</span></h1>
+
+<h1>
+₹<span id="amount">2</span>
+</h1>
+
 
 </div>
+
+
+
 
 <button
 class="payBtn"
@@ -171,100 +222,227 @@ Proceed to Payment
 
 </button>
 
-</div>
+
 
 </div>
+
+
+</div>
+
+
+
+
 
 <script>
 
+
 function calculate(){
 
-let type=parseInt(document.getElementById("type").value);
-let pages=parseInt(document.getElementById("pages").value);
-let copies=parseInt(document.getElementById("copies").value);
 
-document.getElementById("amount").innerHTML=
-type*pages*copies;
+let type =
+parseInt(document.getElementById("type").value);
+
+
+let pages =
+parseInt(document.getElementById("pages").value);
+
+
+let copies =
+parseInt(document.getElementById("copies").value);
+
+
+
+document.getElementById("amount").innerHTML =
+type * pages * copies;
+
 
 }
+
+
+
 
 async function checkLatestUpload(){
 
+
 try{
 
-const response=await fetch("/latest-order?"+Date.now());
 
-const order=await response.json();
+const response =
+await fetch("/latest-order?" + Date.now());
+
+
+
+const order =
+await response.json();
+
+
 
 console.log(order);
 
-if(order.fileName){
 
-document.getElementById("fileName").innerHTML=
-"✅ "+order.fileName+" received";
 
-document.getElementById("payBtn").disabled=false;
+if(order.fileName && order.fileName !== ""){
+
+
+document.getElementById("fileName").innerHTML =
+
+"✅ " + order.fileName + " received";
+
+
+
+document.getElementById("payBtn").disabled = false;
+
 
 }
 
-}catch(err){
+else{
+
+
+document.getElementById("fileName").innerHTML =
+
+"Waiting for document...";
+
+
+document.getElementById("payBtn").disabled = true;
+
+
+}
+
+
+
+}
+
+
+catch(err){
+
 
 console.log(err);
 
-}
+
+document.getElementById("fileName").innerHTML =
+
+"Waiting for document...";
+
 
 }
+
+
+
+}
+
+
+
+
 
 async function goPayment(){
 
-const response=await fetch("/update-order",{
+
+
+const response =
+await fetch("/update-order",{
+
 
 method:"POST",
 
+
 headers:{
+
+
 "Content-Type":"application/json"
+
+
 },
+
+
 
 body:JSON.stringify({
 
-printType:document.getElementById("type").options[
+
+
+printType:
+
+document.getElementById("type").options[
+
 document.getElementById("type").selectedIndex
+
 ].text,
 
-pages:document.getElementById("pages").value,
 
-copies:document.getElementById("copies").value,
 
-amount:document.getElementById("amount").innerHTML
+pages:
+
+document.getElementById("pages").value,
+
+
+
+copies:
+
+document.getElementById("copies").value,
+
+
+
+amount:
+
+document.getElementById("amount").innerHTML
+
+
 
 })
 
+
 });
+
+
+
 
 if(response.ok){
 
+
+
 localStorage.setItem(
+
 "printAmount",
+
 document.getElementById("amount").innerHTML
+
 );
+
+
 
 window.location.href="payment.html";
 
-}else{
+
+}
+
+else{
+
 
 alert(await response.text());
 
-}
 
 }
+
+
+
+}
+
+
+
 
 calculate();
 
+
 checkLatestUpload();
+
 
 setInterval(checkLatestUpload,2000);
 
+
+
 </script>
 
+
+
 </body>
+
 </html>
