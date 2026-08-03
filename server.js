@@ -3,6 +3,7 @@ const multer = require("multer");
 const path = require("path");
 const sqlite3 = require("sqlite3").verbose();
 const QRCode = require("qrcode");
+const fs = require("fs");
 
 const app = express();
 
@@ -46,11 +47,23 @@ app.get("/", (req,res)=>{
 
 // ================= FILE UPLOAD =================
 
+
+const uploadFolder = path.join(__dirname,"uploads");
+
+
+if(!fs.existsSync(uploadFolder)){
+
+    fs.mkdirSync(uploadFolder);
+
+}
+
+
+
 const storage = multer.diskStorage({
 
     destination:function(req,file,cb){
 
-        cb(null,"uploads/");
+        cb(null,uploadFolder);
 
     },
 
@@ -61,20 +74,35 @@ const storage = multer.diskStorage({
 
     }
 
+
 });
+
 
 
 const upload = multer({
+
     storage:storage
+
 });
+
 
 
 
 // ================= UPLOAD =================
 
+
 app.post("/upload",
 upload.single("document"),
 (req,res)=>{
+
+
+    if(!req.file){
+
+        return res.status(400)
+        .send("No file uploaded");
+
+    }
+
 
 
     const orderId =
@@ -118,15 +146,10 @@ upload.single("document"),
         }
 
 
-        console.log(
-            "Order Saved:",
-            orderId
-        );
+        console.log("Order Saved:",orderId);
 
 
-        res.send(
-            "Uploaded Successfully"
-        );
+        res.send("Uploaded Successfully");
 
 
     });
@@ -137,7 +160,9 @@ upload.single("document"),
 
 
 
+
 // ================= ALL ORDERS =================
+
 
 app.get("/orders",(req,res)=>{
 
@@ -154,26 +179,26 @@ db.all(
 
 if(err){
 
-res.status(500).send(err);
+return res.status(500).send(err);
 
 }
 
-else{
 
 res.json(rows);
 
-}
-
 
 });
 
 
 });
+
+
 
 
 
 
 // ================= LATEST UPLOAD =================
+
 
 app.get("/latest-order",(req,res)=>{
 
@@ -186,6 +211,7 @@ WHERE status='Waiting'
 ORDER BY id DESC
 LIMIT 1
 `,
+
 
 [],
 
@@ -220,6 +246,8 @@ res.json(row);
 
 
 });
+
+
 
 
 
@@ -289,24 +317,22 @@ return res.status(500)
 console.log("Order Updated");
 
 
-res.send(
-"Order Updated"
-);
-
+res.send("Order Updated");
 
 
 });
 
 
 });
+
+
+
 
 
 
 
 // ================= GENERATE QR =================
 
-
-// Render live URL
 
 const uploadURL =
 "https://printhub-j2zq.onrender.com/upload.html";
@@ -315,12 +341,7 @@ const uploadURL =
 
 QRCode.toFile(
 
-path.join(
-__dirname,
-"public",
-"upload-qr.png"
-),
-
+path.join(__dirname,"public","upload-qr.png"),
 
 uploadURL,
 
@@ -336,9 +357,7 @@ console.log(err);
 
 else{
 
-console.log(
-"Upload QR Code Generated Successfully!"
-);
+console.log("Upload QR Code Generated Successfully!");
 
 }
 
@@ -346,7 +365,7 @@ console.log(
 });
 
 
- 
+
 
 
 
