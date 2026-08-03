@@ -9,9 +9,13 @@ const app = express();
 app.use(express.static("public"));
 app.use(express.json());
 
+
 // ================= DATABASE =================
 
-const db = new sqlite3.Database(path.join(__dirname, "printhub.db"));
+const db = new sqlite3.Database(
+    path.join(__dirname, "printhub.db")
+);
+
 
 db.run(`
 CREATE TABLE IF NOT EXISTS orders(
@@ -26,219 +30,341 @@ CREATE TABLE IF NOT EXISTS orders(
 )
 `);
 
+
+
 // ================= HOME =================
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
+app.get("/", (req,res)=>{
+
+    res.sendFile(
+        path.join(__dirname,"public","index.html")
+    );
+
 });
+
+
 
 // ================= FILE UPLOAD =================
 
 const storage = multer.diskStorage({
 
-    destination: function (req, file, cb) {
-        cb(null, "uploads/");
+    destination:function(req,file,cb){
+
+        cb(null,"uploads/");
+
     },
 
-    filename: function (req, file, cb) {
-        cb(null, Date.now() + "-" + file.originalname);
+
+    filename:function(req,file,cb){
+
+        cb(null,Date.now()+"-"+file.originalname);
+
     }
 
 });
 
-const upload = multer({ storage });
+
+const upload = multer({
+    storage:storage
+});
+
+
 
 // ================= UPLOAD =================
 
-app.post("/upload", upload.single("document"), (req, res) => {
+app.post("/upload",
+upload.single("document"),
+(req,res)=>{
+
 
     const orderId =
-        "PH" + Math.floor(100000 + Math.random() * 900000);
+    "PH"+Math.floor(100000+Math.random()*900000);
 
-    const fileName = req.file.filename;
 
-    db.run(
 
-        `INSERT INTO orders
-        (orderId,fileName,printType,pages,copies,amount,status)
-        VALUES(?,?,?,?,?,?,?)`,
+    const fileName=req.file.filename;
 
-        [
-            orderId,
-            fileName,
-            "",
-            0,
-            0,
-            0,
-            "Waiting for Payment"
-        ],
 
-        function (err) {
-
-            if (err) {
-
-                console.log(err);
-                return res.status(500).send("Database Error");
-
-            }
-
-            console.log("Order Saved:", orderId);
-
-            res.send("Uploaded Successfully");
-
-        }
-
-    );
-
-});
-
-// ================= ALL ORDERS =================
-
-app.get("/orders", (req, res) => {
-
-    db.all(
-
-        "SELECT * FROM orders",
-
-        [],
-
-        (err, rows) => {
-
-            if (err) {
-
-                res.status(500).send(err);
-
-            } else {
-
-                res.json(rows);
-
-            }
-
-        }
-
-    );
-
-});
-
-// ================= LATEST ORDER =================
-
-app.get("/latest-order", (req, res) => {
-
-    db.get(
-
-        "SELECT * FROM orders ORDER BY id DESC LIMIT 1",
-
-        [],
-
-        (err, row) => {
-
-            if (err) {
-
-                res.status(500).send(err);
-
-            } else {
-
-                res.json(row || {});
-
-            }
-
-        }
-
-    );
-
-});
-
-// ================= UPDATE ORDER =================
-
-app.post("/update-order", (req, res) => {
-
-    const {
-
-        printType,
-        pages,
-        copies,
-        amount
-
-    } = req.body;
 
     db.run(
 
-        `UPDATE orders
-        SET
-        printType=?,
-        pages=?,
-        copies=?,
-        amount=?,
-        status=?
-        WHERE id=(
-            SELECT id
-            FROM orders
-            ORDER BY id DESC
-            LIMIT 1
-        )`,
+    `INSERT INTO orders
+    (orderId,fileName,printType,pages,copies,amount,status)
+    VALUES(?,?,?,?,?,?,?)`,
 
-        [
+    [
 
-            printType,
-            pages,
-            copies,
-            amount,
-            "Ready for Payment"
+        orderId,
+        fileName,
+        "",
+        0,
+        0,
+        0,
+        "Waiting"
 
-        ],
+    ],
 
-        function (err) {
 
-            if (err) {
+    function(err){
 
-                console.log(err);
 
-                return res.status(500).send("Database Error");
-
-            }
-
-            console.log("Order Updated");
-
-            res.send("Order Updated");
-
-        }
-
-    );
-
-});
-
-// ================= GENERATE QR =================
-
-const uploadURL = "http://192.168.0.178:3000/upload.html";
-
-QRCode.toFile(
-
-    path.join(__dirname, "public", "upload-qr.png"),
-
-    uploadURL,
-
-    function (err) {
-
-        if (err) {
+        if(err){
 
             console.log(err);
 
-        } else {
-
-            console.log("Upload QR Code Generated Successfully!");
+            return res.status(500)
+            .send("Database Error");
 
         }
 
-    }
 
+        console.log(
+            "Order Saved:",
+            orderId
+        );
+
+
+        res.send(
+            "Uploaded Successfully"
+        );
+
+
+    });
+
+
+});
+
+
+
+
+// ================= ALL ORDERS =================
+
+app.get("/orders",(req,res)=>{
+
+
+db.all(
+
+"SELECT * FROM orders ORDER BY id DESC",
+
+[],
+
+
+(err,rows)=>{
+
+
+if(err){
+
+res.status(500).send(err);
+
+}
+
+else{
+
+res.json(rows);
+
+}
+
+
+});
+
+
+});
+
+
+
+
+// ================= LATEST UPLOAD =================
+
+app.get("/latest-order",(req,res)=>{
+
+
+db.get(
+
+`
+SELECT * FROM orders
+WHERE status='Waiting'
+ORDER BY id DESC
+LIMIT 1
+`,
+
+[],
+
+
+(err,row)=>{
+
+
+if(err){
+
+console.log(err);
+
+return res.status(500)
+.send(err);
+
+}
+
+
+
+if(!row){
+
+return res.json({});
+
+}
+
+
+
+res.json(row);
+
+
+
+});
+
+
+});
+
+
+
+
+
+// ================= UPDATE ORDER =================
+
+
+app.post("/update-order",(req,res)=>{
+
+
+const {
+
+printType,
+pages,
+copies,
+amount
+
+}=req.body;
+
+
+
+db.run(
+
+`
+UPDATE orders
+SET
+printType=?,
+pages=?,
+copies=?,
+amount=?,
+status=?
+WHERE id=(
+SELECT id
+FROM orders
+ORDER BY id DESC
+LIMIT 1
+)
+`,
+
+
+[
+
+printType,
+pages,
+copies,
+amount,
+"Ready for Payment"
+
+],
+
+
+function(err){
+
+
+if(err){
+
+console.log(err);
+
+return res.status(500)
+.send("Database Error");
+
+}
+
+
+
+console.log("Order Updated");
+
+
+res.send(
+"Order Updated"
 );
+
+
+
+});
+
+
+});
+
+
+
+
+// ================= GENERATE QR =================
+
+
+// Render live URL
+
+const uploadURL =
+"https://printhub-j2zq.onrender.com/upload.html";
+
+
+
+QRCode.toFile(
+
+path.join(
+__dirname,
+"public",
+"upload-qr.png"
+),
+
+
+uploadURL,
+
+
+function(err){
+
+
+if(err){
+
+console.log(err);
+
+}
+
+else{
+
+console.log(
+"Upload QR Code Generated Successfully!"
+);
+
+}
+
+
+});
+
+
+ 
+
+
+
 
 // ================= SERVER =================
 
-const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+const PORT =
+process.env.PORT || 3000;
 
-    console.log(`Server running on port ${PORT}`);
+
+
+app.listen(PORT,()=>{
+
+
+console.log(
+`Server running on port ${PORT}`
+);
+
 
 });
