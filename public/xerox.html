@@ -8,20 +8,20 @@
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
 }
 
 body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(-45deg,#2563eb,#7c3aed,#06b6d4,#3b82f6);
-    background-size:400% 400%;
-    animation:bg 10s ease infinite;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#2563eb,#7c3aed,#06b6d4,#3b82f6);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
 }
 
 @keyframes bg{
@@ -31,118 +31,70 @@ body{
 }
 
 .container{
-    width:520px;
+width:520px;
 }
 
 .logo{
-    text-align:center;
-    color:white;
-    margin-bottom:20px;
-}
-
-.logo h1{
-    font-size:45px;
-}
-
-.logo p{
-    font-size:18px;
+text-align:center;
+color:white;
+margin-bottom:20px;
 }
 
 .card{
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 20px 40px rgba(0,0,0,.25);
-}
-
-.uploadBox{
-    border:3px dashed #2563eb;
-    background:#eef6ff;
-    padding:30px;
-    border-radius:15px;
-    text-align:center;
-}
-
-.uploadBox label{
-    color:#2563eb;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.uploadBox input{
-    display:none;
-}
-
-#fileName{
-    margin-top:15px;
-    color:green;
-    font-weight:bold;
-}
-
-h3{
-    margin-top:20px;
-    color:#2563eb;
-}
-
-select,
-input[type=number]{
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    border-radius:10px;
-    border:1px solid #ccc;
-    font-size:16px;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
 }
 
 .price{
-    margin-top:25px;
-    background:#eef4ff;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;
+margin-top:20px;
+background:#eef4ff;
+padding:20px;
+border-radius:15px;
+text-align:center;
 }
 
 .price h1{
-    color:#dc2626;
-    font-size:40px;
+color:#dc2626;
+font-size:40px;
+}
+
+select,input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
 }
 
 button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    font-size:18px;
-    cursor:pointer;
-    margin-top:15px;
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
 }
 
 .uploadBtn{
-    background:#2563eb;
-    color:white;
-}
-
-.uploadBtn:hover{
-    background:#1d4ed8;
+background:#2563eb;
+color:white;
 }
 
 .payBtn{
-    background:#10b981;
-    color:white;
-}
-
-.payBtn:hover{
-    background:#059669;
+background:#10b981;
+color:white;
 }
 
 button:disabled{
-    background:#bdbdbd;
-    cursor:not-allowed;
+background:#bdbdbd;
+cursor:not-allowed;
 }
 
 </style>
-
 </head>
 
 <body>
@@ -151,43 +103,39 @@ button:disabled{
 
 <div class="logo">
 <h1>🖨️ PrintHub</h1>
-<p>Upload your document and print instantly</p>
+<p>Upload your document using your mobile</p>
 </div>
 
 <div class="card">
 
-<div class="uploadBox">
+<h2 style="text-align:center;color:#2563eb;">
+📱 Scan QR to Upload
+</h2>
 
-<label for="file">
-📂 Click to Upload Document
-</label>
+<div style="text-align:center;margin:20px 0;">
 
-<input
-type="file"
-id="file"
-name="document"
-onchange="showFile()"
-required>
+<img src="upload-qr.png" width="220">
 
-<p id="fileName"></p>
+<p style="margin-top:15px;">
+Scan this QR using your phone
+</p>
 
 </div>
+
+<hr>
+
+<h3 id="fileName" style="text-align:center;margin:20px 0;color:green;">
+Waiting for document...
+</h3>
 
 <h3>Print Type</h3>
 
 <select id="type" onchange="calculate()">
-
-<option value="2">
-Black & White - ₹2/page
-</option>
-
-<option value="5">
-Color Print - ₹5/page
-</option>
-
+<option value="2">Black & White - ₹2/page</option>
+<option value="5">Color Print - ₹5/page</option>
 </select>
 
-<h3>Number of Pages</h3>
+<h3 style="margin-top:15px;">Pages</h3>
 
 <input
 type="number"
@@ -196,7 +144,7 @@ value="1"
 min="1"
 oninput="calculate()">
 
-<h3>Number of Copies</h3>
+<h3 style="margin-top:15px;">Copies</h3>
 
 <input
 type="number"
@@ -214,150 +162,109 @@ oninput="calculate()">
 </div>
 
 <button
-type="button"
-class="uploadBtn"
-onclick="submitUpload()">
-Upload Document
-</button>
-
-<button
-type="button"
-id="payBtn"
 class="payBtn"
+id="payBtn"
 onclick="goPayment()"
 disabled>
+
 Proceed to Payment
+
 </button>
+
+</div>
+
+</div>
+
 <script>
-
-function showFile(){
-
-    let file=document.getElementById("file").files[0];
-
-    if(file){
-
-        document.getElementById("fileName").innerHTML=
-        "Selected: "+file.name;
-
-    }
-
-}
 
 function calculate(){
 
-    let type=parseInt(document.getElementById("type").value);
+let type=parseInt(document.getElementById("type").value);
+let pages=parseInt(document.getElementById("pages").value);
+let copies=parseInt(document.getElementById("copies").value);
 
-    let pages=parseInt(document.getElementById("pages").value);
-
-    let copies=parseInt(document.getElementById("copies").value);
-
-    let total=type*pages*copies;
-
-    document.getElementById("amount").innerHTML=total;
+document.getElementById("amount").innerHTML=
+type*pages*copies;
 
 }
 
-async function submitUpload(){
+async function checkLatestUpload(){
 
-    calculate();
+try{
 
-    let file=document.getElementById("file").files[0];
+const response=await fetch("/latest-order?"+Date.now());
 
-    if(!file){
+const order=await response.json();
 
-        alert("Please select a document.");
+console.log(order);
 
-        return;
+if(order.fileName){
 
-    }
+document.getElementById("fileName").innerHTML=
+"✅ "+order.fileName+" received";
 
-    let formData=new FormData();
-
-    formData.append("document",file);
-
-    formData.append(
-        "printType",
-        document.getElementById("type").options[
-        document.getElementById("type").selectedIndex
-        ].text
-    );
-
-    formData.append(
-        "pages",
-        document.getElementById("pages").value
-    );
-
-    formData.append(
-        "copies",
-        document.getElementById("copies").value
-    );
-
-    formData.append(
-        "amount",
-        document.getElementById("amount").innerHTML
-    );
-
-    try{
-
-        const response=await fetch("/upload",{
-
-            method:"POST",
-
-            body:formData
-
-        });
-
-        const message=await response.text();
-
-        if(response.ok){
-
-            alert(message);
-
-            localStorage.setItem(
-                "printAmount",
-                document.getElementById("amount").innerHTML
-            );
-
-            document.getElementById("payBtn").disabled=false;
-
-        }
-        else{
-
-            alert("Upload Failed");
-
-        }
-
-    }
-
-    catch(err){
-
-        alert("Server Error");
-
-        console.log(err);
-
-    }
+document.getElementById("payBtn").disabled=false;
 
 }
 
-function goPayment(){
+}catch(err){
 
-    if(document.getElementById("payBtn").disabled){
-
-        return;
-
-    }
-
-    window.location.href="payment.html";
+console.log(err);
 
 }
 
-window.onload=calculate;
+}
+
+async function goPayment(){
+
+const response=await fetch("/update-order",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+printType:document.getElementById("type").options[
+document.getElementById("type").selectedIndex
+].text,
+
+pages:document.getElementById("pages").value,
+
+copies:document.getElementById("copies").value,
+
+amount:document.getElementById("amount").innerHTML
+
+})
+
+});
+
+if(response.ok){
+
+localStorage.setItem(
+"printAmount",
+document.getElementById("amount").innerHTML
+);
+
+window.location.href="payment.html";
+
+}else{
+
+alert(await response.text());
+
+}
+
+}
+
+calculate();
+
+checkLatestUpload();
+
+setInterval(checkLatestUpload,2000);
 
 </script>
-
-</div>
-
-</div>
 
 </body>
 </html>

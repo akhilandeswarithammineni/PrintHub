@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PrintHub Upload</title>
+   <link rel="stylesheet" href="upload.css">
+</head>
+
+<body>
+
+<h1>PrintHub</h1>
+
+<h2>Scan to Upload Document</h2>
+<img src="upload.png" alt="Upload QR Code">
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+    <label>Select File</label>
+    <br><br>
+
+    <input type="file" name="document" required>
+
+    <br><br>
+
+    <button type="submit">
+        Upload
+    </button>
+
+</form>
+
+</body>
+</html>
